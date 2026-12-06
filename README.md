@@ -35,6 +35,8 @@ sudo openconnect --protocol=anyconnect --user=sXXXXXX vpn.dtu.dk
 
 Provide your DTU password and OTP when requested.
 
+Now, keep this terminal window open (to stay connected to the VPN) and continue in a new one.
+
 ### 4. Allow your SSH key on DTU HPC
 
 This will avoid you having to connect to the VPN everytime.
@@ -44,6 +46,8 @@ ssh-copy-id -i ~/.ssh/dtu.pub sXXXXXX@login.hpc.dtu.dk
 ```
 
 Provide your DTU password when requested. 
+
+Now, you can close all the terminal windows.
 
 ### 5. Create a short SSH alias
 
