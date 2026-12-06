@@ -13,9 +13,11 @@ Then you're in the right place. This is a dumb-safe guide to getting into the Da
 ### 1. Make an SSH key
 
 ```bash
-ssh-keygen -t ed25519 -C "sXXXXXX@student.dtu.dk"
-ssh-add --apple-use-keychain ~/.ssh/<file_name>
+ssh-keygen -t ed25519 -f ~/.ssh/dtu -C "sXXXXXX@student.dtu.dk"
+ssh-add --apple-use-keychain ~/.ssh/dtu
 ```
+
+You can leave the passphrase empty.
 
 ### 2. Install VPN client
 
@@ -28,18 +30,20 @@ Otherwise there *seems* to be a [Cisco AnyConnect client](https://net.ait.dtu.dk
 ### 3. Connect to DTU VPN
 
 ```bash
-sudo openconnect --protocol=anyconnect --os=win --useragent=AnyConnect --user=sXXXXXX vpn.dtu.dk
+sudo openconnect --protocol=anyconnect --user=sXXXXXX vpn.dtu.dk
 ```
 
-I had to add the  `--os=win --useragent=AnyConnect` flags to avoid the "unsupported-client" *(undocumented)* error.
+Provide your DTU password and OTP when requested.
 
 ### 4. Allow your SSH key on DTU HPC
 
+This will avoid you having to connect to the VPN everytime.
+
 ```bash
-ssh-copy-id sXXXXXX@login.hpc.dtu.dk
+ssh-copy-id -i ~/.ssh/dtu.pub sXXXXXX@login.hpc.dtu.dk
 ```
 
-This will avoid you having to connect to the VPN everytime.
+Provide your DTU password when requested. 
 
 ### 5. Create a short SSH alias
 
@@ -49,6 +53,9 @@ Add this in the file `~/.ssh/config`:
 Host dtu-hpc
   HostName login.hpc.dtu.dk
   User sXXXXXX
+  IdentityFile ~/.ssh/dtu
+  AddKeysToAgent yes
+  UseKeychain yes
 ```
 
 This allows you to quickly connect with `ssh dtu-hpc`.
