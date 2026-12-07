@@ -1,12 +1,17 @@
-# DTU HPC Jupyter Mac quickstart for normal people
+# DTU HPC for dummies
 
 Are you: 
-* late with your Python-based assignment and just want to get started as soon as possible? 
-* **not** a system administrator who wants to waste days setting up a VPN with double proxy and mysterious enterprise nonsense? 
-* feeling lost in the maze-like `hpc.dtu.dk/?page_id=4317` structure of the support guide?
-* a Mac user
+* late with your Python assignment? 
+* just committed to get started as soon as possible? 
+* in the maze of the `hpc.dtu.dk/?page_id=4317` support guide?
+* a Mac user?
 
 Then you're in the right place. This is a dumb-safe guide to getting into the Danmarks Tekniske Universitet's HPC with the fewest steps possible.
+
+## Where are you?
+
+* **On campus Wi-Fi**: follow the setup below.
+* **Home**: do [VPN setup](vpn.md) first, then come back here. You only need to do it once.
 
 ## The dumb-safe first setup
 
@@ -19,37 +24,17 @@ ssh-add --apple-use-keychain ~/.ssh/dtu
 
 You can leave the passphrase empty.
 
-### 2. Install VPN client
-
-```bash
-brew install openconnect
-```
-
-Otherwise there *seems* to be a [Cisco AnyConnect client](https://net.ait.dtu.dk/vpn/) that you can use instead.
-
-### 3. Connect to DTU VPN
-
-```bash
-sudo openconnect --protocol=anyconnect --user=sXXXXXX vpn.dtu.dk
-```
-
-Provide your DTU password and OTP when requested.
-
-Now, keep this terminal window open (to stay connected to the VPN) and continue in a new one.
-
-### 4. Allow your SSH key on DTU HPC
-
-This will avoid you having to connect to the VPN everytime.
+### 2. Allow your SSH key on DTU HPC
 
 ```bash
 ssh-copy-id -i ~/.ssh/dtu.pub sXXXXXX@login.hpc.dtu.dk
 ```
 
-Provide your DTU password when requested. 
+Provide your DTU password when requested.
 
-Now, you can close all the terminal windows.
+If you came from [VPN setup](vpn.md), you can now disconnect from the VPN by closing the terminal window.
 
-### 5. Create a short SSH alias
+### 3. Create a short SSH alias
 
 Add this in the file `~/.ssh/config`:
 
@@ -64,62 +49,14 @@ Host dtu-hpc
 
 This allows you to quickly connect with `ssh dtu-hpc`.
 
-### 6. Connect from VS Code
+## Now what?
 
-Open VS Code and make sure you have the `Remote - SSH` extension installed. Then click the extension's icon in the left bar to open its panel. 
+Pick how you want to work:
 
-You should see your SSH alias `dtu-hpc` there. Click the arrow button to connect. If it prompts for trust, extensions, host key confirmation, or remote setup prompts, accept them and **follow the top alerts** (easy to miss) until the remote window opens.
-
-> Upon connection, every file or terminal you see in VS Code is on the DTU HPC login node, not your local machine.
-
-### 7. Move off the login node
-
-Once the bottom terminal opens on DTU HPC login node, do:
-
-```bash
-linuxsh
-```
-
-for CPU work, otherwise if you need GPU do:
-
-```bash
-a100sh
-```
+* [**Batch jobs**](batch-jobs.md) (recommended): long runs (e.g. training a model) that keep going even if your laptop sleeps
+* [**Jupyter notebooks in VS Code**](jupyter.md): like on your own pc but using remote kernels with GPU
 
 > Never work on the login node. The *(only)* very clear thing is that login nodes are for access, while interactive nodes are for development and testing, and long workloads should be submitted as jobs.
-
-### 8. Install Conda
-
-They recommend to install Miniforge or Miniconda in your own directory and to ony use `conda-forge` as channel:
-
-```bash
-wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
-bash Miniforge3-Linux-x86_64.sh -b -p ~/miniforge3
-source ~/miniforge3/bin/activate
-conda init bash
-conda config --add channels conda-forge
-conda config --remove channels defaults
-```
-
-### 9. Create Conda environment
-
-```bash
-conda create -n <env_name> python=3.10
-conda activate <env_name>
-conda install jupyter ipykernel
-```
-
-That makes the environment appear in the VS Code notebook kernel picker as normally you would do on your pc.
-
-### 10. Open your project folder and go nuts
-
-In VS Code, open a folder under your DTU home directory, for example:
-
-```text
-/zhome/31/0/XXXXXX/myproject
-```
-
-Don't worry, your home directory on HPC is private and persistent.
 
 
 ## Credits 
@@ -128,6 +65,7 @@ This guide is based on the HPC maze-like support material and especially on:
 
 * [DTU HPC, Simple Python Project Setup and Usage Guide](https://github.com/YoungChulDK/DTU-HPC-Setup) by YoungChulDK
 * **Guide to High-performance Computing** by Nicklas Hansen, Aleksander Nagaj and Anna Schibelle
+* **How to HPC crash course** (19 Nov 2026) by the [Turing Council](https://linktr.ee/turingcouncildtu)
 
 
 ## Contribution
