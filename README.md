@@ -58,6 +58,7 @@ Pick how you want to work:
 
 > Never work on the login node. The *(only)* very clear thing is that login nodes are for access, while interactive nodes are for development and testing, and long workloads should be submitted as jobs.
 
+I hope to have saved a fellow soul from having some headache. 
 
 ## Credits 
 
@@ -70,4 +71,4 @@ This guide is based on the HPC maze-like support material and especially on:
 
 ## Contribution
 
-I hope to have saved a fellow soul from having some headache. If you have any suggestions to make it better (e.g. support Windows), please let me know or feel free to open a PR with it.
+If you have any suggestion or desire of [contributing on what's missing](todo.md), please let me know or feel free to open a PR :)
